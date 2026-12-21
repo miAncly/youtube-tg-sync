@@ -1,6 +1,45 @@
 {
-  "initialized": false,
-  "initialized_at": null,
-  "pushed_ids": [],
-  "history": []
+  "initialized": true,
+  "initialized_at": "2026-12-21T07:51:49.404399+00:00",
+  "pushed_ids": [
+    "HI7Yg1E-ue0",
+    "-T_2R-8YZqo",
+    "fztYQx3Wo8M",
+    "8j3zzR46z5Y",
+    "8Iunot0nuCo",
+    "XRUOZFEmJZo",
+    "XzQAn_oliDg",
+    "qnqm_Pg-oPs",
+    "ZgNpabESWSk",
+    "LLHmjQg9UAM",
+    "_rDg0SyFUac",
+    "leHu14v3aUQ",
+    "Og710-5Xsec",
+    "meacz9QMM0M",
+    "l8vn303AweE",
+    "0Pj42_hSjcc",
+    "i8QT4HNwAfI",
+    "QIYMJxeVM6c",
+    "By27c6rBMD8",
+    "nRLyegHy8zA",
+    "rMwl40R9tp0",
+    "qzhjhTf5TOg",
+    "hYgGS73Y1IQ",
+    "vWpPMj87UIU",
+    "6yKOZcfDvKA",
+    "-WcCkRFQatk",
+    "3kTrpwfHmew",
+    "P-otqVMv-sw",
+    "n01IadPqHxo",
+    "36Nqguh_x14"
+  ],
+  "history": [
+    {
+      "video_id": "36Nqguh_x14",
+      "title": "2027内地买美股港股：无港卡也能开！致富/腾达/币安实测对比",
+      "link": "https://www.youtube.com/watch?v=36Nqguh_x14",
+      "pushed_at": "2026-12-21T07:51:49.404438+00:00",
+      "mode": "manual_test"
+    }
+  ]
 }
