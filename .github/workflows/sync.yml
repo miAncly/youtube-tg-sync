@@ -1,0 +1,58 @@
+name: YouTube to Telegram Sync
+
+on:
+  # 每 15 分钟自动运行一次
+  schedule:
+    - cron: "*/15 * * * *"
+
+  # 支持在 GitHub 网页端手动点击运行（含一键测试最新视频选项）
+  workflow_dispatch:
+    inputs:
+      send_latest_test:
+        description: "测试模式：强制推送最新一条视频到 Telegram 频道（验证配置是否正常）"
+        required: false
+        default: false
+        type: boolean
+
+# 赋予工作流写回 state.json 的权限
+permissions:
+  contents: write
+
+# 避免并发运行导致 state.json 提交冲突
+concurrency:
+  group: youtube-tg-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run YouTube -> Telegram sync
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHANNEL_ID: ${{ secrets.TG_CHANNEL_ID || '@bazinga886' }}
+          YOUTUBE_CHANNEL_ID: "UC_urNdvP9pSLu20tFJUesUw"
+          YOUTUBE_RSS_URL: "https://www.youtube.com/feeds/videos.xml?channel_id=UC_urNdvP9pSLu20tFJUesUw"
+          SEND_LATEST_TEST: ${{ inputs.send_latest_test == true && 'true' || 'false' }}
+        run: python sync.py
+
+      - name: Commit updated state.json
+        run: |
+          if git diff --quiet state.json; then
+            echo "state.json 无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git commit -m "chore: update pushed YouTube state [skip ci]"
+          git pull --rebase
+          git push
